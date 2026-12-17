@@ -125,4 +125,3 @@ No license has been included. Public visibility does not grant permission to use
 ## Security
 
 Do not open a public issue containing credentials, personal data, client records, a database, backup archive, or raw browser trace. See [SECURITY.md](SECURITY.md) for reporting guidance.
-
