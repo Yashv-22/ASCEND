@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Create invoice draft{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">Project · {{ project.agreement.reference }}</p><h1>Create invoice draft</h1><p>Invoice fields use owner-confirmed identities, dates, tax and payment instructions; nothing is issued automatically.</p></div></div>
+<section class="panel"><form method="post">{% csrf_token %}{% include "workspace/_form_fields.html" with form=form %}<div class="form-actions"><button type="submit">Save draft invoice</button></div></form></section>
+{% endblock %}

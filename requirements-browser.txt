@@ -1,0 +1,2 @@
+# Optional developer tooling only; this is not imported by the application.
+playwright>=1.49,<2.0

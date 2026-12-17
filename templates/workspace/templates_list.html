@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Outreach templates{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Editable outreach templates</h1><p>Templates generate drafts for owner review. They have no send integration.</p></div><div class="head-actions"><a class="button" href="{% url 'template_new' %}">+ Add template</a><a class="button secondary" href="{% url 'knowledge' %}">Services & proof</a></div></div>
+{% for template in templates %}<section class="panel"><div class="panel-header"><h2>{{ template.name }} {% if template.active %}<span class="badge good">Active</span>{% else %}<span class="badge">Inactive</span>{% endif %}</h2><a class="button secondary small" href="{% url 'template_edit' template.pk %}">Edit</a></div><pre>{{ template.body }}</pre><p class="help">{{ template.source_note }}</p></section>{% empty %}<div class="empty-state"><strong>No templates</strong>Run <code>py manage.py seed_services</code> or add one.</div>{% endfor %}
+{% endblock %}

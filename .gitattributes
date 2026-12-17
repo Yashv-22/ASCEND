@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.ico binary
+*.pdf binary
+*.sqlite binary
+*.sqlite3 binary
+*.zip binary

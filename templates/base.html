@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <meta name="color-scheme" content="light">
+  <title>{% block title %}ASCEND{% endblock %} · ASCEND</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script defer src="{% static 'js/app.js' %}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+  <aside class="sidebar" aria-label="Application sidebar">
+    <a class="brand" href="{% url 'today' %}" aria-label="ASCEND Today">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>ASCEND<small>Freelance operating system</small></span>
+    </a>
+    {% if request.user.is_authenticated %}
+    <nav class="nav" aria-label="Main navigation">
+      <a href="{% url 'today' %}" {% if request.resolver_match.url_name == 'today' %}aria-current="page"{% endif %}>Today</a>
+      <a href="{% url 'discover' %}" {% if 'discover' in request.resolver_match.url_name or 'capture' in request.resolver_match.url_name or 'csv_import' in request.resolver_match.url_name %}aria-current="page"{% endif %}>Discover</a>
+      <a href="{% url 'agency_list' %}" {% if 'agency' in request.resolver_match.url_name %}aria-current="page"{% endif %}>Agencies</a>
+      <a href="{% url 'pipeline' %}" {% if 'opportunit' in request.resolver_match.url_name or 'pipeline' in request.resolver_match.url_name %}aria-current="page"{% endif %}>Pipeline</a>
+      <a href="{% url 'clients' %}" {% if request.resolver_match.url_name == 'clients' %}aria-current="page"{% endif %}>Clients</a>
+      <a href="{% url 'finance' %}" {% if 'finance' in request.resolver_match.url_name or 'invoice' in request.resolver_match.url_name %}aria-current="page"{% endif %}>Finance</a>
+      <a href="{% url 'insights' %}" {% if request.resolver_match.url_name == 'insights' %}aria-current="page"{% endif %}>Insights</a>
+      <a href="{% url 'knowledge' %}" {% if 'knowledge' in request.resolver_match.url_name or 'claim' in request.resolver_match.url_name or 'template' in request.resolver_match.url_name or 'service' in request.resolver_match.url_name or 'document' in request.resolver_match.url_name %}aria-current="page"{% endif %}>Knowledge</a>
+      <a href="{% url 'settings' %}" {% if request.resolver_match.url_name == 'settings' %}aria-current="page"{% endif %}>Settings</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="top-actions"><span class="username">{{ request.user.username }}</span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="tertiary small">Sign out</button></form></div></div>
+    {% endif %}
+  </aside>
+  <div class="app-main">
+  <main id="main" class="layout">
+    {% if messages %}<div class="message-list" role="status" aria-live="polite">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">Private local workspace · Search is manual · Drafts do not send · Collected revenue is tracked only after a real payment is recorded.</footer>
+  </div>
+  </div>
+</body>
+</html>

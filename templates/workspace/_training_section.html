@@ -1,0 +1,31 @@
+{% if training_engagement %}
+<section class="panel">
+  <h2>Technical training sessions</h2>
+  <p>{{ training_engagement.contracted_sessions }} contracted sessions · {{ training_engagement.session_duration_minutes }} minutes each{% if training_engagement.rate_terms_confirmed %} · {{ training_engagement.currency }} {{ training_engagement.rate_per_session|floatformat:2 }} agreed rate per session{% else %} · historical rate requires verification{% endif %}</p>
+  {% if not training_engagement.rate_terms_confirmed %}<p class="notice">Historical training rate is unverified. Confirm it from the client-approved terms before scheduling or invoicing.</p>{% elif training_engagement.negotiated_discount_total %}<p class="muted">Agreed training amount includes a recorded discount/reconciliation; each contracted session has a preserved net allocation.</p>{% endif %}
+  <p>{{ training_engagement.completed_contracted_sessions }} contracted sessions completed · {{ training_engagement.remaining_contracted_sessions }} remaining</p>
+  <form method="post" action="{% url 'training_curriculum_save' project.pk %}">{% csrf_token %}{% include "workspace/_form_fields.html" with form=training_form %}<button class="secondary" type="submit">{% if training_engagement.rate_terms_confirmed %}Save curriculum reference{% else %}Confirm rate terms and save curriculum{% endif %}</button></form>
+  <h3>Schedule a session</h3>
+  <p class="muted">Contracted sessions use their preserved agreement allocation. Additional sessions require client approval evidence and an explicit rate.</p>
+  <form method="post" action="{% url 'training_session_schedule' project.pk %}">{% csrf_token %}{% include "workspace/_form_fields.html" with form=training_schedule_form %}<button type="submit">Schedule session</button></form>
+  <h3>Session history</h3>
+  {% for row in training_session_rows %}
+    <article class="record"><div><strong>Session #{{ row.item.session_number }}{% if row.item.additional_approved %} · client-approved additional session{% endif %} · {{ row.item.get_status_display }}</strong>
+      <p>Scheduled {{ row.item.scheduled_at|date:"d M Y H:i"|default:"time not set" }}{% if row.item.actual_duration_minutes %} · {{ row.item.actual_duration_minutes }} minutes teaching{% endif %} · {{ row.item.preparation_hours }} hours preparation</p>
+      {% if row.item.rate_snapshot %}<p>Rate snapshot {{ row.item.currency_snapshot }} {{ row.item.rate_snapshot|floatformat:2 }} · billable amount {{ row.item.billable_amount|floatformat:2 }}</p>{% endif %}
+      {% if row.item.approval_evidence %}<p>Additional-session approval: {{ row.item.approval_evidence }}</p>{% endif %}{% if row.item.cancellation_reason %}<p>Cancellation: {{ row.item.cancellation_reason }}</p>{% endif %}{% if row.item.rescheduled_to %}<p>Rescheduled as session #{{ row.item.rescheduled_to.session_number }}.</p>{% endif %}
+    </div>
+    {% if row.item.status == 'scheduled' %}
+    <details><summary>Record session outcome</summary>
+      <h4>Complete</h4><form method="post" action="{% url 'training_session_action' row.item.pk 'complete' %}">{% csrf_token %}{% include "workspace/_form_fields.html" with form=row.forms.complete %}<button class="secondary" type="submit">Record completed teaching</button></form>
+      <h4>Reschedule</h4><form method="post" action="{% url 'training_session_action' row.item.pk 'reschedule' %}">{% csrf_token %}{% include "workspace/_form_fields.html" with form=row.forms.reschedule %}<button class="secondary" type="submit">Reschedule session</button></form>
+      <h4>Cancel</h4><form method="post" action="{% url 'training_session_action' row.item.pk 'cancel' %}">{% csrf_token %}{% include "workspace/_form_fields.html" with form=row.forms.cancel %}<button class="secondary" type="submit">Record cancellation</button></form>
+    </details>
+    {% endif %}</article>
+    {% if row.forms.reconcile_billing %}<details><summary>Reconcile historical billing terms</summary><p>Enter the original contractual rate and this session's exact billable amount from the approved terms. ASCEND will not reuse the current quote or engagement rate.</p><form method="post" action="{% url 'training_session_reconcile' row.item.pk %}">{% csrf_token %}{% include "workspace/_form_fields.html" with form=row.forms.reconcile_billing %}<button class="secondary" type="submit">Save verified session terms</button></form></details>{% endif %}
+  {% empty %}<p class="muted">No training sessions scheduled.</p>
+  {% endfor %}
+  <h3>Bill completed sessions</h3><p>Completed, unbilled sessions are added from each session's preserved agreement snapshot. The selected invoice remains a draft.</p>
+  {% if training_billing_available %}<form method="post" action="{% url 'training_sessions_bill' project.pk %}">{% csrf_token %}{% include "workspace/_form_fields.html" with form=training_billing_form %}<button class="secondary" type="submit">Add completed sessions to draft invoice</button></form>{% else %}<p class="muted">Create a draft invoice before adding completed sessions.</p>{% endif %}
+</section>
+{% endif %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Manual discovery capture{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow"><a href="{% url 'discovery_inbox' %}">Discovery inbox</a></p><h1>Capture a candidate for review</h1><p>Record only source-backed facts and owner interpretations. This form creates a discovery item; promotion into the sales pipeline is a separate, confirmed action.</p></div></div>
+<section class="panel">
+  <form method="post" class="stack-form">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="field{% if field.errors %} has-error{% endif %}">
+        {{ field.label_tag }}{{ field }}
+        {% for error in field.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}
+      </div>
+    {% endfor %}
+    <div class="form-actions"><button type="submit">Save to discovery inbox</button><a class="button secondary" href="{% url 'discovery_inbox' %}">Cancel</a></div>
+  </form>
+  <p class="help">Leave unknown dates, budgets, contact details and commercial intent blank. A source link is never fetched by this manual capture form.</p>
+</section>
+{% endblock %}

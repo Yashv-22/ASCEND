@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Tailored questionnaire{% endblock %}
+{% block content %}
+<div class="page-head no-print"><div><p class="eyebrow"><a href="{% url 'discovery_intake' opportunity.pk %}">{{ opportunity.title }}</a></p><h1>Tailored client questionnaire</h1><p>Select the topics to include in a blank client-facing questionnaire. Existing answers, prospect details and owner interpretation are never copied into this export.</p></div><a class="button secondary" href="{% url 'discovery_intake' opportunity.pk %}">Back to intake</a></div>
+<section class="panel no-print"><h2>Choose topics</h2><p class="help">These are optional discovery prompts, not confirmed requirements. Do not include passwords, API keys, payment card numbers or production secrets.</p>
+<form method="get" action="{% url 'questionnaire_export' opportunity.pk %}"><input type="hidden" name="generate" value="1">{% include "workspace/_form_fields.html" with form=form %}<div class="form-actions"><button type="submit">Build printable questionnaire</button></div></form>
+{% if generated %}<div class="record-actions"><button type="button" class="secondary small" data-print>Print / save from browser</button><a class="button secondary small" href="{{ json_export_url }}">Download JSON questionnaire</a><a class="button small" href="{{ pdf_export_url }}">Preview native PDF</a></div>{% endif %}
+</section>
+{% if generated %}<article class="panel client-document questionnaire-document"><h1>Project discovery questionnaire</h1><p>Please answer what you can. Unknown or undecided details can remain blank. Do not include passwords, API keys, payment card numbers or production secrets. Share credentials separately through your approved secure channel if access is later required.</p>
+{% for section in sections %}<section><h2>{{ section.label }}</h2><ol>{% for prompt in section.prompts %}<li><p>{{ prompt }}</p><div class="answer-space" aria-hidden="true"></div></li>{% endfor %}</ol></section>{% endfor %}<p class="muted">This questionnaire records no answers in ASCEND. Review any response and record it in the intake workspace yourself.</p></article>{% endif %}
+{% endblock %}

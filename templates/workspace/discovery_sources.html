@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Discovery sources · ASCEND{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><p class="eyebrow"><a href="{% url 'discover' %}">Discover</a></p><h1>Source health and permissions</h1><p>Network discovery is owner-configured, permission-gated and manually run. It stops when this computer is off.</p></div>
+  <a class="button secondary" href="{% url 'discovery_sources' %}?new=1">Add an approved RSS / Atom source</a>
+</div>
+
+<section class="panel">
+  <div class="section-head"><div><h2>{% if is_new_source %}Add an RSS / Atom source{% elif rss_source %}Configure {{ rss_source.name }}{% else %}Choose an RSS / Atom source{% endif %}</h2><p>Each source has an independent identity, exact HTTPS host allowlist, permission evidence, polling interval and run history. Redirects, credentials and private IP addresses are blocked.</p></div></div>
+  <form method="post" class="stack-form">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="field{% if field.errors %} has-error{% endif %}">
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.help_text %}<small class="help">{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}
+      </div>
+    {% endfor %}
+    <div class="form-actions"><button type="submit">Save source policy and settings</button>{% if not is_new_source %}<a class="button secondary" href="{% url 'discovery_sources' %}?new=1">Create another source</a>{% endif %}</div>
+  </form>
+  <p class="help">The permission checkbox records your attestation; ASCEND does not independently decide whether a publisher's terms permit this use. Keep unverified sources disabled.</p>
+  {% if rss_source and rss_source.enabled %}
+    <form method="post" action="{% url 'discovery_source_run' rss_source.pk %}" class="form-actions">
+      {% csrf_token %}<button type="submit">Run discovery now</button><span class="help">At most {{ rss_source.max_items_per_run }} items; minimum interval {{ rss_source.minimum_interval_seconds }} seconds.</span>
+    </form>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <div class="section-head"><div><h2>Registered sources</h2><p>Source permissions and access methods are explicit. Restricted or unverified sources remain manual-only.</p></div></div>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>Source</th><th>Method / policy</th><th>Permission</th><th>Health and last import</th><th>Observed records</th><th>Actions</th></tr></thead><tbody>
+    {% for source in sources %}
+      <tr>
+        <td><strong>{{ source.name }}</strong><br><small>{{ source.adapter_key }} · {{ source.get_category_display }} · {% if source.enabled %}Enabled{% else %}Disabled{% endif %}</small></td>
+        <td>{{ source.acquisition_method }}<br>{% if source.official_docs_url %}<a href="{{ source.official_docs_url }}" target="_blank" rel="noopener noreferrer">Documentation</a>{% endif %}{% if source.policy_url %} · <a href="{{ source.policy_url }}" target="_blank" rel="noopener noreferrer">Policy</a>{% endif %}<br><small>{{ source.request_limits|default:"No network requests" }}</small></td>
+        <td>{{ source.get_permission_status_display }}{% if source.last_policy_verified %}<br><small>Reviewed {{ source.last_policy_verified|date:"Y-m-d" }}</small>{% endif %}</td>
+        <td>{% if source.last_failure %}<span class="badge bad">{{ source.last_failure }}</span>{% elif source.last_success_at %}<span class="badge good">Healthy</span>{% else %}<span class="badge">Not run</span>{% endif %}<br><small>Last attempt: {{ source.last_run_at|default:"None" }}<br>Last successful: {{ source.last_success_at|default:"Unknown" }}</small>{% if source.latest_run %}<br><small>Latest run: {{ source.latest_run.items_seen }} seen · {{ source.latest_run.items_added }} added · {{ source.latest_run.duplicates_skipped }} duplicates · {{ source.latest_run.row_errors }} invalid</small>{% endif %}</td>
+        <td>{{ source.quality.total }} stored<br><small>{{ source.quality.unclassified }} unclassified · {{ source.quality.freelance }} freelance · {{ source.quality.employment }} employment · {{ source.quality.self_promotion }} self-promotion</small></td>
+        <td>{% if source.category == "rss_atom" %}<a class="button secondary small" href="{% url 'discovery_source_config' source.pk %}">Configure</a>{% if source.enabled %}<form method="post" action="{% url 'discovery_source_run' source.pk %}">{% csrf_token %}<button type="submit" class="small">Run now</button></form>{% endif %}{% else %}<span class="muted">Policy metadata only</span>{% endif %}</td>
+      </tr>
+    {% empty %}<tr><td colspan="6">No source metadata is registered yet.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+
+<section class="panel">
+  <div class="section-head"><div><h2>Recent discovery history</h2><p>Failures are recorded without changing previously imported records.</p></div></div>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>Started</th><th>Source</th><th>Mode</th><th>Result</th><th>Items</th><th>Diagnostic</th></tr></thead><tbody>
+    {% for run in recent_runs %}<tr><td>{{ run.started_at }}</td><td>{{ run.source.name }}</td><td>{{ run.run_mode }}</td><td>{{ run.get_status_display }}</td><td>{{ run.items_added }} added · {{ run.duplicates_skipped }} repeated · {{ run.row_errors }} invalid</td><td>{{ run.error_summary|default:"—" }}</td></tr>
+    {% empty %}<tr><td colspan="6">No discovery runs have been recorded.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

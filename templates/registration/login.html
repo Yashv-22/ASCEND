@@ -1,0 +1,13 @@
+{% load static %}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in · ASCEND</title><link rel="icon" href="/favicon.ico" type="image/x-icon"><link rel="stylesheet" href="{% static 'css/app.css' %}"></head>
+<body><main class="login-wrap"><section class="login-card" aria-labelledby="login-heading">
+  <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">A</span><span>ASCEND<small>Local freelance workspace</small></span></a>
+  <h1 id="login-heading">Sign in</h1><p class="muted">Only the local owner account can access business records.</p>
+  {% if form.errors %}<div class="message error" role="alert">The username or password was not accepted.</div>{% endif %}
+  <form method="post">{% csrf_token %}{{ form.non_field_errors }}
+    <div class="field"><label for="id_username">Username</label>{{ form.username }}{{ form.username.errors }}</div>
+    <div class="field login-password"><label for="id_password">Password</label>{{ form.password }}{{ form.password.errors }}</div>
+    <input type="hidden" name="next" value="{{ next }}"><div class="form-actions"><button type="submit">Sign in locally</button></div>
+  </form><p class="help">Create the first account in the terminal with <span class="code">py manage.py createsuperuser</span>. ASCEND has no public signup.</p>
+</section></main></body></html>

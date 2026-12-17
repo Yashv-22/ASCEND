@@ -1,0 +1,48 @@
+# Local Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+coverage.xml
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secret_key
+credentials.json
+
+# Private business data and generated artifacts
+data/
+reference_docs/
+attachments/
+backups/
+exports/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.pdf
+*.zip
+*.eml
+*.log
+
+# Runtime, browser, and QA evidence
+tmp/
+staticfiles/
+browser-artifacts/
+playwright-report/
+test-results/
+.playwright-browsers/
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

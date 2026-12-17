@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Quick capture{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Quick capture</h1><p>Save a genuine opportunity with enough provenance to review later. Unknown contact, authority, budget and deadline fields can stay blank.</p></div><div class="head-actions"><a class="button secondary" href="{% url 'discover' %}">Back to Discover</a></div></div>
+<section class="panel"><form method="post" novalidate>{% csrf_token %}{% include "workspace/_form_fields.html" %}<div class="form-actions"><button type="submit">Save for review</button><a class="button secondary" href="{% url 'discover' %}">Cancel</a></div></form></section>
+<section class="panel"><h2>Capture checklist</h2><ul class="checklist"><li>Use the original public source URL or a concise owner-entered referral/research note.</li><li>Keep source wording separate from your summary and leave unknown details blank.</li><li>Do not include passwords, access tokens or private customer data.</li><li>Permanent salaried roles and freelancer self-promotion are outside the acquisition pipeline.</li></ul></section>
+{% endblock %}

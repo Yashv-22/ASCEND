@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}CSV preview{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Import captures</h1><p>Preview at most 500 UTF-8 rows and 2 MB. ASCEND never imports a row without a title and source URL or source note.</p></div></div>
+<section class="panel"><h2>Choose a CSV</h2><form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{% include "workspace/_form_fields.html" %}<div class="form-actions"><button type="submit">Preview rows</button></div></form><p class="help">Columns: <span class="code">title, opportunity_type, company, contact_name, contact_role, business_contact_method, contact_evidence, source_url, source_text, requirement_summary, source_label, published_date, budget_min, budget_max, currency, engagement_type, deadline</span>. Dates use YYYY-MM-DD. Leave unknown values blank.</p></section>
+{% endblock %}

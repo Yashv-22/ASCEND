@@ -1,0 +1,13 @@
+{% if form.non_field_errors %}<div class="message error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+<div class="form-grid">
+  {% for field in form %}
+  {% if field.is_hidden %}{{ field }}{% else %}
+  <div class="field {% if field.field.widget.input_type == 'checkbox' or field.name == 'services' or field.name == 'claims' %}full{% endif %}">
+    {% if field.field.widget.input_type == 'checkbox' %}<label class="checkbox-row">{{ field }}<span>{{ field.label }}</span></label>
+    {% else %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}
+    {% if field.help_text %}<small class="help">{{ field.help_text }}</small>{% endif %}
+    {% if field.errors %}<ul class="errors">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+  {% endif %}
+  {% endfor %}
+</div>

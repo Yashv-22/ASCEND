@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Agency outreach draft · ASCEND{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow"><a href="{% url 'agency_detail' agency.pk %}">{{ agency.company.name }}</a></p><h1>Prepare an owner-reviewed message</h1><p>Choose only published contact channels and approved professional claims. Review and send manually outside ASCEND.</p></div></div>
+<div class="notice">Partnership template: asks whether independent delivery partnerships are relevant without assuming current demand. Requirement response: available only when this agency has an owner-confirmed source requirement.</div>
+<form method="post" class="panel stack-form">
+  {% csrf_token %}{% if form.non_field_errors %}<div class="message error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+  {% for field in form %}<div class="field{% if field.errors %} has-error{% endif %}">{{ field.label_tag }}{{ field }}{% for error in field.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}</div>{% endfor %}
+  <div class="form-actions"><button type="submit">Save reviewed draft</button><a class="button secondary" href="{% url 'agency_detail' agency.pk %}">Cancel</a></div>
+</form>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Edit outreach template{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% if template %}Edit template{% else %}New template{% endif %}</h1><p>Optional placeholders: <code>{{ "{{company}}" }}</code>, <code>{{ "{{requirement}}" }}</code>, <code>{{ "{{approved_claims}}" }}</code>, <code>{{ "{{owner_name}}" }}</code>. The finished message is always a draft.</p></div></div>
+<section class="panel"><form method="post" novalidate>{% csrf_token %}{% include "workspace/_form_fields.html" %}<div class="form-actions"><button type="submit">Save template</button><a class="button secondary" href="{% url 'template_list' %}">Cancel</a></div></form></section>
+{% endblock %}

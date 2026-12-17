@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ service.code }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Edit {{ service.code }} service</h1><p>{{ service.name }} · Source: {{ service.source_file }}, page {{ service.source_page|default:"unknown" }}. Rates and effort remain unset until the owner enters them.</p></div></div>
+<section class="panel"><form method="post" novalidate>{% csrf_token %}{% include "workspace/_form_fields.html" %}<div class="form-actions"><button type="submit">Save service details</button><a class="button secondary" href="{% url 'knowledge' %}">Cancel</a></div></form><p class="help">Current service version: v{{ service.version }}. Saving a change preserves the previous version snapshot.</p></section>
+{% if versions %}<section class="panel"><h2>Previous versions</h2>{% for item in versions %}<details><summary>Version {{ item.version }} · {{ item.created_at|date:"d M Y H:i" }}</summary><pre>{{ item.snapshot|pprint }}</pre></details>{% endfor %}</section>{% endif %}
+{% endblock %}

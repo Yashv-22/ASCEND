@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Client intake v{{ brief.version }}{% endblock %}
+{% block content %}
+<div class="page-head no-print"><div><p class="eyebrow"><a href="{% url 'discovery_intake' brief.opportunity_id %}">{{ brief.opportunity.title }}</a></p><h1>Client intake · version {{ brief.version }}</h1><p>Printable client answers and requirements. Owner interpretation and internal pricing are excluded.</p></div><div class="head-actions"><button type="button" class="secondary" data-print>Print / save as PDF</button></div></div>
+<article class="panel client-document"><h1>Discovery intake</h1><p>{{ brief.opportunity.company.name|default:"Client details to confirm" }}</p>{% for section in sections %}<section><h2>{{ section.label }}</h2><p>{{ section.answer|linebreaksbr }}</p></section>{% endfor %}<h2>Requirements</h2>{% for item in brief.requirements.all %}<section><h3>{{ item.requirement_id }} · {{ item.get_priority_display }} · {% if item.included_in_scope %}Included{% else %}Excluded{% endif %}</h3><p>{{ item.description }}</p>{% if item.acceptance_criteria %}<p><strong>Acceptance:</strong> {{ item.acceptance_criteria|linebreaksbr }}</p>{% endif %}{% if item.test_method %}<p><strong>Test method:</strong> {{ item.test_method }}</p>{% endif %}</section>{% empty %}<p>No requirements recorded.</p>{% endfor %}</article>
+{% endblock %}

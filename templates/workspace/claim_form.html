@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Capability claim{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% if claim %}Review capability claim{% else %}Add capability claim{% endif %}</h1><p>A claim may be selected for outreach only when it is approved and the owner can support it.</p></div></div>
+<section class="panel"><form method="post" novalidate>{% csrf_token %}{% include "workspace/_form_fields.html" %}<div class="form-actions"><button type="submit">Save claim</button><a class="button secondary" href="{% url 'claims' %}">Cancel</a></div></form></section>
+{% endblock %}

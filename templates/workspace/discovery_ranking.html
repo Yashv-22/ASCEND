@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Acquisition ranking · ASCEND{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow"><a href="{% url 'discover' %}">Discover</a></p><h1>Acquisition ranking</h1><p>Configure which evidence helps surface candidates for your review.</p></div></div>
+<div class="notice"><strong>Heuristic review priority only.</strong> Scores are not statistically calibrated probabilities of winning work. A score never confirms a client, qualifies an opportunity, or sends outreach.</div>
+<form method="post" class="panel">
+  {% csrf_token %}
+  <section><h2>Qualification threshold and owner context</h2><div class="form-grid">
+    {% for field in form %}{% if field.name == "minimum_score" or field.name == "minimum_evidence_factors" or field.name == "owner_region" or field.name == "weekly_capacity_hours" or field.name == "daily_candidate_target" or field.name == "daily_manual_outreach_target" or field.name == "daily_qualification_target" %}
+      <div class="field">{{ field.label_tag }}{{ field }}{% if field.help_text %}<small class="help">{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}</div>
+    {% endif %}{% endfor %}
+  </div></section>
+  <section class="ranking-section"><h2>Owner-configured rejection filters</h2><div class="field">{{ form.excluded_engagement_types.label_tag }}{{ form.excluded_engagement_types }}{% for error in form.excluded_engagement_types.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}</div><p class="help">Employment-only, freelancer self-promotion and irrelevant items stay blocked from promotion regardless of these preference settings.</p></section>
+  <section class="ranking-section"><h2>Relative ranking weights</h2><p class="help">Set each factor from 0 to 100. Active weights are normalized automatically; unknown evidence is excluded from the score and shown as unknown.</p><div class="form-grid">
+    {% for field in form %}{% if field.name|slice:":7" == "weight_" %}
+      <div class="field">{{ field.label_tag }}{{ field }}{% if field.help_text %}<small class="help">{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}</div>
+    {% endif %}{% endfor %}
+  </div></section>
+  {% if form.non_field_errors %}<div class="message error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="form-actions"><button type="submit">Save ranking preferences</button><a class="button secondary" href="{% url 'discovery_inbox' %}">Review inbox</a></div>
+</form>
+{% endblock %}

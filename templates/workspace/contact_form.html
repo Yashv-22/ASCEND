@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Contact details{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% if contact %}Edit contact{% else %}Add contact{% endif %}</h1><p>For <a href="{% url 'opportunity_detail' opportunity.pk %}">{{ opportunity.title }}</a>. Use a business contact method you found published and keep its evidence reference.</p></div></div>
+<section class="panel"><div class="notice">Do not guess an email address or include private personal information that is unnecessary for this business relationship.</div><form method="post" novalidate>{% csrf_token %}{% include "workspace/_form_fields.html" %}<div class="form-actions"><button type="submit">Save contact details</button><a class="button secondary" href="{% url 'opportunity_detail' opportunity.pk %}">Cancel</a></div></form></section>
+{% endblock %}

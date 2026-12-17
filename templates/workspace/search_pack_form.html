@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Manual search pack{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% if pack %}Edit search pack{% else %}Add a manual search pack{% endif %}</h1><p>These fields create a browser link only. They do not crawl websites or collect results.</p></div></div>
+<section class="panel"><form method="post" novalidate>{% csrf_token %}{% include "workspace/_form_fields.html" %}<div class="form-actions"><button type="submit">Save search pack</button><a class="button secondary" href="{% url 'discover' %}">Cancel</a></div></form></section>
+{% endblock %}

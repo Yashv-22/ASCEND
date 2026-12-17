@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Outreach draft{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% if draft %}Edit draft{% else %}Prepare outreach draft{% endif %}</h1><p>For <a href="{% url 'opportunity_detail' opportunity.pk %}">{{ opportunity.title }}</a>. Save and copy are local actions; ASCEND never sends this message.</p></div></div>
+<section class="panel"><div class="notice">Only owner-approved capability claims can be selected. Review all source facts and the channel rules before sending outside ASCEND.</div><form method="post" novalidate>{% csrf_token %}{% include "workspace/_form_fields.html" %}<div class="form-actions"><button type="submit">Save draft</button><a class="button secondary" href="{% url 'opportunity_detail' opportunity.pk %}">Cancel</a></div></form></section>
+<section class="panel"><h2>Template fields</h2><p class="small-text"><code>{% templatetag openvariable %}company{% templatetag closevariable %}</code>, <code>{% templatetag openvariable %}requirement{% templatetag closevariable %}</code>, <code>{% templatetag openvariable %}approved_claims{% templatetag closevariable %}</code> and <code>{% templatetag openvariable %}owner_name{% templatetag closevariable %}</code> are inserted when a new draft is created from the selected template. Saving a template never changes an existing draft.</p><a href="{% url 'template_list' %}">Manage editable templates</a></section>
+{% endblock %}

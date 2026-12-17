@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Quick opportunity capture{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><p class="eyebrow"><a href="{% url 'discover' %}">Discover</a></p><h1>Quick opportunity capture</h1><p>Capture an owner-selected opportunity or agency prospect. ASCEND analyzes it locally and keeps it in the review inbox until you decide what to do.</p></div>
+  <div class="head-actions"><a class="button secondary" href="{% url 'discovery_inbox' %}">Discovery inbox</a></div>
+</div>
+{% if stage == "paste" %}
+<section class="panel narrow-panel">
+  <h2>Paste source text</h2>
+  <form method="post" class="stack-form">
+    {% csrf_token %}
+    <div class="field{% if paste_form.pasted_content.errors %} has-error{% endif %}">
+      {{ paste_form.pasted_content.label_tag }}{{ paste_form.pasted_content }}
+      {% if paste_form.pasted_content.help_text %}<small class="help">{{ paste_form.pasted_content.help_text }}</small>{% endif %}
+      {% for error in paste_form.pasted_content.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}
+    </div>
+    {% for error in paste_form.non_field_errors %}<div class="error" role="alert">{{ error }}</div>{% endfor %}
+    <div class="form-actions"><button type="submit" name="action" value="analyze">Analyze locally</button><a class="button secondary" href="{% url 'discover' %}">Cancel</a></div>
+  </form>
+  <p class="help">Paste only content you are permitted to retain. If a source forbids copying or storage, enter only its permitted original URL and an owner-authored note. ASCEND does not fetch links. Only explicitly labeled fields are suggested; unknown dates, compensation, company identity and contact channels stay blank.</p>
+</section>
+{% else %}
+<section class="notice" role="status"><strong>Owner review required.</strong> {{ suggestion_explanation }} Suggestions are not verified facts. Correct them or leave the engagement type as Unknown.</section>
+<section class="panel">
+  <h2>Review extracted details</h2>
+  <form method="post" class="stack-form">
+    {% csrf_token %}
+    <input type="hidden" name="pasted_content" value="{{ review_form.original_text.value|default:'' }}">
+    {% for field in review_form %}
+      <div class="field{% if field.errors %} has-error{% endif %}">
+        {{ field.label_tag }}{{ field }}
+        {% if field.help_text %}<small class="help">{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}
+      </div>
+    {% endfor %}
+    {% for error in review_form.non_field_errors %}<div class="error" role="alert">{{ error }}</div>{% endfor %}
+    <div class="form-actions"><button type="submit" name="action" value="save">Confirm and save to inbox</button><button class="secondary" type="submit" name="action" value="analyze">Back to paste</button><a class="button tertiary" href="{% url 'discovery_inbox' %}">Cancel</a></div>
+  </form>
+  <p class="help">Saving creates an unreviewed discovery item only. It does not create a lead, confirm a client, or send a message. Exact and near duplicates remain linked for your review.</p>
+</section>
+{% endif %}
+{% endblock %}

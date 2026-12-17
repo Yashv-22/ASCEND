@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Source documents{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Owner reference documents</h1><p>Text extracted locally, one page at a time. Review the PDF for layout and correct any extraction errors before relying on it.</p></div></div>
+{% for document in documents %}<section class="panel"><div class="panel-header"><h2>{{ document.filename }}</h2><span class="badge">{{ document.page_count }} pages · {{ document.extraction_status }}</span></div><p class="meta">SHA-256 <code>{{ document.sha256 }}</code> · Imported {{ document.imported_at|date:"d M Y H:i" }}{% if document.notes %} · {{ document.notes }}{% endif %}</p><details><summary>Review extracted pages</summary>{% for page in document.pages.all %}<article class="evidence"><strong>Page {{ page.page_number }}</strong>{% if page.text %}<p>{{ page.text }}</p>{% else %}<p class="muted">No selectable text. This page may be scanned; OCR was not performed.</p>{% endif %}</article>{% endfor %}</details></section>{% empty %}<div class="empty-state"><strong>No reference documents imported</strong>Run <code>py manage.py import_reference_docs</code> to store the supplied PDFs locally.</div>{% endfor %}
+{% endblock %}

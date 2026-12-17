@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Record agreement{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">{{ opportunity.title }} · Quote v{{ version.version }}</p><h1>Record written agreement</h1><p>Enter the amount and currency shown in the actual signed or approved scope. This record is not legal advice or a generated contract.</p></div></div>
+<div class="split"><section class="panel"><form method="post">{% csrf_token %}{% include "workspace/_form_fields.html" with form=form %}<div class="form-actions"><button type="submit">Record agreement and create project</button></div></form></section><aside><section class="panel"><h2>Scope amount</h2><p>Amount excludes tax and client-funded third-party costs. If the client agreed a different amount than the sent version, record the reason.</p><p class="help">Written reference and approval evidence are required. No legal clauses are generated.</p></section></aside></div>
+{% endblock %}

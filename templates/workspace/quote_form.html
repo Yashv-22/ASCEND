@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Prepare quote{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow"><a href="{% url 'opportunity_detail' opportunity.pk %}">{{ opportunity.title }}</a></p><h1>Prepare a quote</h1><p>Enter owner-selected prices and assumptions. Unknown effort can remain a range with an explanation.</p></div></div>
+<div class="split"><section class="panel"><form method="post">{% csrf_token %}{% include "workspace/_form_fields.html" with form=form %}<div class="form-actions"><button type="submit">Save private draft and preview</button></div></form></section><aside><section class="panel"><h2>Calculator rules</h2><ul class="checklist"><li>Exact labour is entered units × target rate.</li><li>Contingency applies to labour; discounts reduce the scope subtotal.</li><li>Client-funded third-party costs and tax are separate from net scope.</li><li>Projected net subtracts only owner-entered fees and direct costs.</li><li>Private floor, fee estimates and costs stay out of the client preview.</li></ul><p class="help">This is a decision aid, not a pricing recommendation. ASCEND does not invent a rate or guarantee margin.</p></section></aside></div>
+{% endblock %}

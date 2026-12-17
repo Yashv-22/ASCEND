@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Capability claims{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Capability claims</h1><p>Imported project claims start nowhere by default. Add the source page or your verification note before approval.</p></div><div class="head-actions"><a class="button" href="{% url 'claim_new' %}">+ Add claim</a><a class="button secondary" href="{% url 'knowledge' %}">Services</a></div></div>
+<section class="panel"><div class="table-wrap"><table class="data-table"><thead><tr><th>Claim</th><th>Review status</th><th>Provenance</th><th>Audience</th><th></th></tr></thead><tbody>{% for claim in claims %}<tr><td>{{ claim.text }}</td><td><span class="badge {% if claim.status == 'approved' %}good{% elif claim.status == 'retired' %}bad{% else %}warn{% endif %}">{{ claim.get_status_display }}</span></td><td>{{ claim.source_file|default:"No source" }}{% if claim.source_page %}, p. {{ claim.source_page }}{% endif %}<br>{{ claim.review_note }}</td><td>{{ claim.allowed_audience|default:"Not set" }}</td><td><a class="button secondary small" href="{% url 'claim_edit' claim.pk %}">Review / edit</a></td></tr>{% empty %}<tr><td colspan="5">No claims exist. Add only statements you can support.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}
