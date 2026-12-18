@@ -38,6 +38,8 @@ The assisted workflow supports manual search packs, quick capture, CSV/JSON, and
 
 ## Local data safety
 
+This section applies to the local Windows installation. For an optional cloud-hosted copy, review [Render deployment and data handling](DEPLOY_RENDER.md): it is a separate empty database stored by Render, not the local owner database.
+
 - Keep ASCEND bound to `127.0.0.1`; do not expose it to a network.
 - Before an update with a new migration, stop ASCEND, create a verified backup with `& .\.venv\Scripts\python.exe manage.py backup_data`, run `& .\.venv\Scripts\python.exe manage.py migrate --noinput`, then restart. Do not migrate while a live server or another ASCEND process is using the database.
 - Create a backup before migration or restore work. For restore, stop all ASCEND processes and use `manage.py restore_data <backup.zip> --confirm --app-stopped` only after checking the selected archive. Restore stages and validates data and retains rollback capability.
