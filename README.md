@@ -30,7 +30,7 @@ ASCEND does not promise income, infer client intent from a company profile, or t
 | Area | Implementation |
 | --- | --- |
 | Application | Python, Django 5.2, server-rendered templates |
-| Storage | SQLite with Django migrations |
+| Storage | Local SQLite with Django migrations; optional single-instance Render deployment uses a mounted persistent disk |
 | Interface | Local CSS and vanilla JavaScript, served by WhiteNoise |
 | Client PDFs | ReportLab Platypus, validated with pypdf |
 | Optional browser QA | Playwright and Chromium |
@@ -77,7 +77,11 @@ For a Python shell that already has the environment set up, the equivalent start
 & $python manage.py runserver 127.0.0.1:8000
 ```
 
-Keep the server on loopback. This single-user application is not configured for public or LAN hosting.
+For personal local use, keep the server on loopback. The default application remains local-first and does not require cloud services. An optional Render deployment changes where new records are stored and makes the login page Internet-accessible; review its costs and data handling before using it.
+
+### Optional Render hosting
+
+The repository includes a paid, persistent-disk Render Blueprint for an owner-supervised beta. It starts with an empty cloud database and never imports the local owner database. Current baseline cost is about $7.25 USD/month before tax and any usage charges. Render's free filesystem is ephemeral, so it is not configured for business records. Read [Render deployment and data-handling instructions](docs/DEPLOY_RENDER.md) before creating a service.
 
 ### Optional private reference documents
 
@@ -117,6 +121,7 @@ For an isolated Windows `DEBUG=False` runtime check, use `scripts/validate_local
 - [Source research register](docs/SOURCE_RESEARCH_REGISTER.md)
 - [Owner operating guide](docs/OWNER_OPERATIONS.md)
 - [Release status and limitations](docs/RELEASE_STATUS.md)
+- [Optional Render deployment](docs/DEPLOY_RENDER.md)
 
 ## License
 

@@ -1,0 +1,32 @@
+# Optional public Render deployment. A paid service and persistent disk are
+# required so SQLite business records survive restarts and deploys.
+services:
+  - type: web
+    name: ascend-private
+    runtime: python
+    plan: starter
+    region: singapore
+    buildCommand: python -m pip install -r requirements-render.txt && ASCEND_SKIP_DATA_DIR_CREATION=true python manage.py collectstatic --noinput
+    startCommand: python manage.py migrate --noinput && python manage.py seed_services && exec gunicorn ascend.wsgi:application --bind 0.0.0.0:${PORT:-10000} --workers 2 --timeout 60 --access-logfile - --error-logfile -
+    healthCheckPath: /accounts/login/
+    disk:
+      name: ascend-business-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.7
+      - key: ASCEND_DEBUG
+        value: "false"
+      - key: ASCEND_SECRET_KEY
+        generateValue: true
+      - key: ASCEND_DATA_DIR
+        value: /var/data
+      - key: ASCEND_DB_PATH
+        value: /var/data/ascend.sqlite3
+      - key: ASCEND_TRUST_PROXY
+        value: "true"
+      - key: ASCEND_FORCE_HTTPS
+        value: "true"
+      - key: ASCEND_USE_MANIFEST_STATIC
+        value: "true"

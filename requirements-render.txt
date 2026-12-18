@@ -1,0 +1,4 @@
+# Render-only production entrypoint; local Windows installs can keep using
+# requirements.txt without Gunicorn.
+-r requirements.txt
+gunicorn==23.0.0

@@ -22,7 +22,7 @@ Project release records dated 2026-12-08 report 115 Django regression tests and 
 - Automated opportunity acquisition has not been proven to collect relevant, owner-qualified freelance opportunities. Manual and assisted discovery remain the dependable workflow.
 - Some end-to-end browser workflows, intake recovery edge cases, commercial edge cases, and analytics remain partial or unverified.
 - A complete manual WCAG 2.2 AA accessibility review has not been performed.
-- This is a local single-owner application, not a supported Internet-facing deployment.
+- The default setup is local and single-owner. An optional Render Blueprint is prepared, but it has not been deployed or validated on Render; Internet-facing operation remains an owner-supervised beta and has not received a full production security audit.
 - Browser-local intake drafts are not included in SQLite backups.
 
 See [source policy](SOURCE_POLICY.md), [source research register](SOURCE_RESEARCH_REGISTER.md), and [owner operations](OWNER_OPERATIONS.md) for current workflow constraints. Revalidate external publisher terms before using a source; the research register is informational and not a legal determination.
